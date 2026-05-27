@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>모두를 위한 수련회 안내</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #ffffff; --card: #f4f6f8; --card-2: #e9edf1;
+    --ink: #1a1f24; --ink-soft: #454f59;
+    --line: #c4ccd4; --accent: #1f5fa8; --accent-deep: #163f72;
+    --ok: #1d6b3a; --warn: #9a5b00; --focus: #ffae00;
+    --fs: 1; /* 글씨 배율 */
+  }
+  /* 고대비 모드 */
+  body.high-contrast {
+    --bg: #000000; --card: #1a1a1a; --card-2: #2a2a2a;
+    --ink: #ffffff; --ink-soft: #e0e0e0;
+    --line: #ffffff; --accent: #ffd400; --accent-deep: #ffd400;
+    --ok: #4ade80; --warn: #fbbf24;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Noto Sans KR', sans-serif; background: var(--bg);
+    color: var(--ink); line-height: 1.8;
+    -webkit-tap-highlight-color: transparent;
+  }
+  /* 키보드 포커스 — 접근성 */
+  a:focus, button:focus, [tabindex]:focus {
+    outline: 4px solid var(--focus); outline-offset: 2px;
+  }
+
+  /* 접근성 도구막대 */
+  .a11y-bar {
+    position: sticky; top: 0; z-index: 50;
+    background: var(--accent); color: #fff;
+    display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+    padding: 10px 14px;
+  }
+  body.high-contrast .a11y-bar { color: #000; border-bottom: 3px solid #fff; }
+  .a11y-bar .a11y-label {
+    font-weight: 900; font-size: calc(0.95rem * var(--fs));
+    margin-right: 4px;
+  }
+  .a11y-btn {
+    font-family: 'Noto Sans KR', sans-serif; font-weight: 700;
+    font-size: calc(0.92rem * var(--fs));
+    padding: 8px 14px; border: 2px solid #fff; border-radius: 8px;
+    background: rgba(255,255,255,0.15); color: inherit; cursor: pointer;
+    display: flex; align-items: center; gap: 6px;
+  }
+  body.high-contrast .a11y-btn { border-color: #000; background: rgba(0,0,0,0.2); }
+  .a11y-btn:hover { background: rgba(255,255,255,0.3); }
+  .a11y-btn.on { background: #fff; color: var(--accent); }
+  body.high-contrast .a11y-btn.on { background: #000; color: #ffd400; }
+
+  .wrap { max-width: 760px; margin: 0 auto; padding: 0 16px 80px; }
+
+  header { text-align: center; padding: 32px 14px 14px; }
+  h1 { font-size: calc(2rem * var(--fs)); font-weight: 900; line-height: 1.35; }
+  .theme { font-size: calc(1rem * var(--fs)); color: var(--ink-soft); margin-top: 6px; }
+
+  /* 큰 탭 버튼 */
+  .nav {
+    display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px;
+    margin: 20px 0 22px;
+  }
+  .nav-btn {
+    font-family: 'Noto Sans KR', sans-serif; font-weight: 700;
+    font-size: calc(1.05rem * var(--fs));
+    padding: 18px 12px; border: 3px solid var(--line); border-radius: 14px;
+    background: var(--card); color: var(--ink); cursor: pointer;
+    display: flex; flex-direction: column; align-items: center; gap: 6px;
+    transition: border-color 0.15s;
+  }
+  .nav-btn .nav-icon { font-size: calc(1.8rem * var(--fs)); }
+  .nav-btn:hover { border-color: var(--accent); }
+  .nav-btn.active {
+    background: var(--accent); color: #fff; border-color: var(--accent);
+  }
+  body.high-contrast .nav-btn.active { color: #000; }
+
+  .panel { display: none; }
+  .panel.active { display: block; }
+
+  /* 카드 공통 */
+  .card {
+    background: var(--card); border: 2px solid var(--line);
+    border-radius: 14px; padding: 18px; margin-bottom: 14px;
+  }
+  .card h2 {
+    font-size: calc(1.25rem * var(--fs)); font-weight: 900;
+    margin-bottom: 12px; display: flex; align-items: center; gap: 9px;
+  }
+  .card h2 .read-btn { margin-left: auto; }
+
+  /* 읽어주기 버튼 */
+  .read-btn {
+    font-family: 'Noto Sans KR', sans-serif; font-weight: 700;
+    font-size: calc(0.85rem * var(--fs));
+    padding: 7px 13px; border: 2px solid var(--accent); border-radius: 20px;
+    background: var(--bg); color: var(--accent); cursor: pointer;
+    display: inline-flex; align-items: center; gap: 5px; white-space: nowrap;
+  }
+  .read-btn:hover { background: var(--accent); color: #fff; }
+  body.high-contrast .read-btn:hover { color: #000; }
+  .read-btn.reading { background: var(--accent); color: #fff; }
+  body.high-contrast .read-btn.reading { color: #000; }
+
+  /* 정보 행 */
+  .info-row {
+    display: flex; gap: 12px; padding: 12px 0;
+    border-bottom: 2px solid var(--card-2); align-items: flex-start;
+  }
+  .info-row:last-child { border-bottom: none; }
+  .info-icon {
+    font-size: calc(1.5rem * var(--fs)); flex-shrink: 0; width: 40px; text-align: center;
+  }
+  .info-text { flex: 1; }
+  .info-key { font-weight: 900; font-size: calc(1rem * var(--fs)); }
+  .info-val { font-size: calc(1rem * var(--fs)); color: var(--ink-soft); }
+
+  /* 동선 안내 */
+  .route-step {
+    display: flex; gap: 12px; padding: 14px 0;
+    border-bottom: 2px solid var(--card-2);
+  }
+  .route-step:last-child { border-bottom: none; }
+  .route-num {
+    flex-shrink: 0; width: 38px; height: 38px; border-radius: 50%;
+    background: var(--accent); color: #fff; font-weight: 900;
+    font-size: calc(1.1rem * var(--fs));
+    display: flex; align-items: center; justify-content: center;
+  }
+  body.high-contrast .route-num { color: #000; }
+  .route-text { flex: 1; font-size: calc(1.02rem * var(--fs)); padding-top: 4px; }
+
+  /* 공지 */
+  .notice {
+    border-left: 8px solid var(--accent); padding: 12px 16px;
+    background: var(--card-2); border-radius: 0 10px 10px 0; margin-bottom: 10px;
+  }
+  .notice.urgent { border-left-color: var(--warn); }
+  .notice-tag {
+    display: inline-block; font-weight: 900; font-size: calc(0.82rem * var(--fs));
+    padding: 2px 10px; border-radius: 8px; margin-bottom: 4px;
+    background: var(--accent); color: #fff;
+  }
+  body.high-contrast .notice-tag { color: #000; }
+  .notice.urgent .notice-tag { background: var(--warn); }
+  body.high-contrast .notice.urgent .notice-tag { color: #000; }
+  .notice-body { font-size: calc(1rem * var(--fs)); }
+
+  /* 자막 보드 */
+  .caption-input {
+    width: 100%; font-family: 'Noto Sans KR', sans-serif;
+    font-size: calc(1rem * var(--fs));
+    border: 2px solid var(--line); border-radius: 10px;
+    padding: 12px; background: var(--bg); color: var(--ink);
+    resize: vertical; min-height: 70px; margin-bottom: 10px;
+  }
+  .caption-input:focus { outline: 4px solid var(--focus); }
+  .caption-display {
+    background: #000; color: #fff; border-radius: 12px;
+    padding: 26px 20px; text-align: center; min-height: 110px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: calc(1.7rem * var(--fs)); font-weight: 700; line-height: 1.5;
+  }
+  body.high-contrast .caption-display { border: 3px solid #fff; }
+  .caption-display.empty { color: #888; font-size: calc(1rem * var(--fs)); font-weight: 400; }
+
+  .btn {
+    font-family: 'Noto Sans KR', sans-serif; font-weight: 700;
+    font-size: calc(0.95rem * var(--fs));
+    padding: 12px 20px; border: 2px solid var(--accent); border-radius: 10px;
+    background: var(--accent); color: #fff; cursor: pointer;
+  }
+  body.high-contrast .btn { color: #000; }
+  .btn.ghost { background: var(--bg); color: var(--accent); }
+  .btn:hover { background: var(--accent-deep); }
+  .btn.ghost:hover { background: var(--card-2); }
+
+  .help-text {
+    font-size: calc(0.9rem * var(--fs)); color: var(--ink-soft);
+    background: var(--card-2); border-radius: 8px; padding: 10px 14px;
+    margin-bottom: 14px;
+  }
+
+  /* 기능 설명 박스 */
+  .feature-guide {
+    background: var(--card); border: 2px solid var(--line);
+    border-radius: 14px; padding: 16px 18px; margin-bottom: 14px;
+  }
+  .fg-title {
+    font-size: calc(1.1rem * var(--fs)); font-weight: 900; margin-bottom: 10px;
+  }
+  .fg-item {
+    display: flex; gap: 12px; padding: 9px 0;
+    border-bottom: 2px solid var(--card-2); align-items: flex-start;
+  }
+  .fg-item:last-child { border-bottom: none; }
+  .fg-icon {
+    flex-shrink: 0; width: 44px; height: 38px; border-radius: 8px;
+    background: var(--accent); color: #fff; font-weight: 900;
+    font-size: calc(1rem * var(--fs));
+    display: flex; align-items: center; justify-content: center;
+  }
+  body.high-contrast .fg-icon { color: #000; }
+  .fg-text { flex: 1; font-size: calc(0.95rem * var(--fs)); }
+  .four-feature-note {
+    background: var(--card-2); border-radius: 10px; padding: 12px 16px;
+    margin-bottom: 14px; font-size: calc(0.92rem * var(--fs));
+    line-height: 1.9;
+  }
+
+  footer {
+    text-align: center; margin-top: 30px; padding-top: 18px;
+    border-top: 2px solid var(--line); color: var(--ink-soft);
+    font-size: calc(0.86rem * var(--fs));
+  }
+</style>
+</head>
+<body>
+
+<!-- 접근성 도구막대 -->
+<div class="a11y-bar" role="toolbar" aria-label="접근성 도구">
+  <span class="a11y-label">화면 설정</span>
+  <button class="a11y-btn" onclick="changeFontSize(-1)" aria-label="글씨 작게">
+    <span aria-hidden="true">ㄱ−</span> 작게
+  </button>
+  <button class="a11y-btn" onclick="changeFontSize(1)" aria-label="글씨 크게">
+    <span aria-hidden="true">ㄱ+</span> 크게
+  </button>
+  <button class="a11y-btn" id="contrast-btn" onclick="toggleContrast()" aria-label="고대비 모드 켜고 끄기">
+    <span aria-hidden="true">◑</span> 고대비
+  </button>
+  <button class="a11y-btn" id="autoread-btn" onclick="toggleAutoRead()" aria-label="자동 읽어주기 켜고 끄기">
+    <span aria-hidden="true">🔊</span> 자동 읽기
+  </button>
+  <button class="a11y-btn" onclick="stopReading()" aria-label="읽기 멈춤">
+    <span aria-hidden="true">⏹</span> 멈춤
+  </button>
+</div>
+
+<div class="wrap">
+  <header>
+    <h1>모두를 위한<br>수련회 안내</h1>
+    <p class="theme">하나님 나라, 하나님의 방식으로</p>
+  </header>
+
+  <div class="help-text">
+    이 안내는 누구나 쉽게 보도록 만들었어요. 화면 맨 위 <strong>화면 설정</strong>의
+    버튼들로 화면을 편하게 바꿀 수 있어요. 각 버튼이 어떤 기능인지 아래에 적어두었어요.
+  </div>
+
+  <div class="feature-guide">
+    <h2 class="fg-title">화면 설정 버튼 안내</h2>
+    <div class="fg-item">
+      <span class="fg-icon" aria-hidden="true">ㄱ+</span>
+      <span class="fg-text"><strong>크게 / 작게</strong> — 글씨 크기를 키우거나 줄여요.
+      글씨가 작아 보이면 「크게」를 여러 번 누르세요.</span>
+    </div>
+    <div class="fg-item">
+      <span class="fg-icon" aria-hidden="true">◑</span>
+      <span class="fg-text"><strong>고대비</strong> — 화면을 검정 배경에 밝은 글씨로 바꿔
+      글씨를 더 또렷하게 해요. 시력이 약하거나, 눈이 부실 때, 밝은 햇빛 아래에서
+      화면이 잘 안 보일 때 도움이 됩니다.</span>
+    </div>
+    <div class="fg-item">
+      <span class="fg-icon" aria-hidden="true">🔊</span>
+      <span class="fg-text"><strong>자동 읽기</strong> — 켜 두면 화면을 넘길 때마다
+      그 내용을 소리로 자동으로 읽어줘요. 글을 읽기 어려울 때 켜세요.</span>
+    </div>
+    <div class="fg-item">
+      <span class="fg-icon" aria-hidden="true">⏹</span>
+      <span class="fg-text"><strong>멈춤</strong> — 읽어주는 소리를 멈춰요.</span>
+    </div>
+    <div class="fg-item">
+      <span class="fg-icon" aria-hidden="true">🔊</span>
+      <span class="fg-text">각 칸의 <strong>「읽어주기」</strong> 버튼 — 그 칸의 내용만
+      소리로 읽어줘요. 듣고 싶은 부분만 골라 들을 수 있어요.</span>
+    </div>
+  </div>
+
+  <div class="four-feature-note">
+    <strong>아래 네 가지 메뉴</strong> — ①수련회 안내: 날짜·장소·준비물 ·
+    ②이동 동선: 건물 안에서 길 찾기 · ③공지 사항: 글로 보는 안내 ·
+    ④자막 보드: 말을 큰 글씨로 띄우기
+  </div>
+
+
+  <!-- 큰 메뉴 -->
+  <nav class="nav" aria-label="안내 메뉴">
+    <button class="nav-btn active" data-panel="info" onclick="selectPanel('info', this)">
+      <span class="nav-icon" aria-hidden="true">📋</span>수련회 안내
+    </button>
+    <button class="nav-btn" data-panel="route" onclick="selectPanel('route', this)">
+      <span class="nav-icon" aria-hidden="true">🧭</span>이동 동선
+    </button>
+    <button class="nav-btn" data-panel="notice" onclick="selectPanel('notice', this)">
+      <span class="nav-icon" aria-hidden="true">📢</span>공지 사항
+    </button>
+    <button class="nav-btn" data-panel="caption" onclick="selectPanel('caption', this)">
+      <span class="nav-icon" aria-hidden="true">💬</span>자막 보드
+    </button>
+  </nav>
+
+  <!-- 수련회 안내 -->
+  <div class="panel active" id="panel-info">
+    <div class="card">
+      <h2>📋 수련회 기본 안내
+        <button class="read-btn" onclick="readCard(this)">🔊 읽어주기</button>
+      </h2>
+      <div class="readable">
+        <div class="info-row">
+          <span class="info-icon" aria-hidden="true">📅</span>
+          <span class="info-text"><span class="info-key">날짜</span><br>
+            <span class="info-val">8월 4일부터 6일까지, 2박 3일</span></span>
+        </div>
+        <div class="info-row">
+          <span class="info-icon" aria-hidden="true">📍</span>
+          <span class="info-text"><span class="info-key">장소</span><br>
+            <span class="info-val">○○수련원 (자세한 주소는 공지 사항을 봐 주세요)</span></span>
+        </div>
+        <div class="info-row">
+          <span class="info-icon" aria-hidden="true">🎒</span>
+          <span class="info-text"><span class="info-key">준비물</span><br>
+            <span class="info-val">성경, 필기구, 세면도구, 갈아입을 옷, 개인 약</span></span>
+        </div>
+        <div class="info-row">
+          <span class="info-icon" aria-hidden="true">📞</span>
+          <span class="info-text"><span class="info-key">도움이 필요할 때</span><br>
+            <span class="info-val">담당 교사에게 언제든 편하게 말해 주세요. 함께 돕겠습니다.</span></span>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <h2>🤝 함께하기 위한 약속
+        <button class="read-btn" onclick="readCard(this)">🔊 읽어주기</button>
+      </h2>
+      <div class="readable">
+        <div class="info-row">
+          <span class="info-icon" aria-hidden="true">💛</span>
+          <span class="info-text"><span class="info-val">이 수련회는 모든 친구가 함께 누리는 자리입니다.
+          몸이 불편하거나 도움이 필요한 친구가 있다면, 우리 모두가 함께 돕습니다.</span></span>
+        </div>
+        <div class="info-row">
+          <span class="info-icon" aria-hidden="true">🙋</span>
+          <span class="info-text"><span class="info-val">필요한 것이 있으면 참거나 망설이지 말고
+          말해 주세요. 묻는 것은 전혀 부끄러운 일이 아닙니다.</span></span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 이동 동선 -->
+  <div class="panel" id="panel-route">
+    <div class="card">
+      <h2>🧭 수련원 안에서 길 찾기
+        <button class="read-btn" onclick="readCard(this)">🔊 읽어주기</button>
+      </h2>
+      <p class="help-text">건물 안에서 주요 장소로 가는 길을 순서대로 안내해요.
+        계단이 어려우면 엘리베이터·경사로 위치를 담당 교사에게 물어봐 주세요.</p>
+      <div class="readable">
+        <div class="route-step">
+          <span class="route-num" aria-hidden="true">1</span>
+          <span class="route-text"><strong>현관 → 숙소:</strong> 정문으로 들어와 오른쪽 복도 끝.
+          1층에 있어 계단이 없습니다.</span>
+        </div>
+        <div class="route-step">
+          <span class="route-num" aria-hidden="true">2</span>
+          <span class="route-text"><strong>숙소 → 예배실:</strong> 복도를 따라 중앙 홀로.
+          예배실은 홀 왼쪽 큰 문입니다. 경사로가 있습니다.</span>
+        </div>
+        <div class="route-step">
+          <span class="route-num" aria-hidden="true">3</span>
+          <span class="route-text"><strong>예배실 → 식당:</strong> 중앙 홀에서 오른쪽으로.
+          식당은 같은 1층이라 턱이 없습니다.</span>
+        </div>
+        <div class="route-step">
+          <span class="route-num" aria-hidden="true">4</span>
+          <span class="route-text"><strong>화장실:</strong> 각 층 복도 끝에 있습니다.
+          1층 화장실에 넓은 칸(장애인용)이 있습니다.</span>
+        </div>
+        <div class="route-step">
+          <span class="route-num" aria-hidden="true">!</span>
+          <span class="route-text"><strong>비상시 대피:</strong> 가장 가까운 비상구는
+          중앙 홀 양옆입니다. 도움이 필요하면 가까운 교사가 함께합니다.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 공지 사항 -->
+  <div class="panel" id="panel-notice">
+    <div class="card">
+      <h2>📢 공지 사항 (글로 보는 안내)
+        <button class="read-btn" onclick="readCard(this)">🔊 읽어주기</button>
+      </h2>
+      <p class="help-text">중요한 안내는 소리뿐 아니라 글로도 분명하게 전해요.
+        교사가 새 공지를 여기에 올립니다.</p>
+      <div class="readable" id="notice-list">
+        <div class="notice">
+          <span class="notice-tag">안내</span>
+          <div class="notice-body">집결은 8월 4일 오후 2시, 교회 앞입니다. 늦지 않게 모여 주세요.</div>
+        </div>
+        <div class="notice urgent">
+          <span class="notice-tag">중요</span>
+          <div class="notice-body">개인 약을 드시는 친구는 약과 복용 시간을 담당 교사에게 미리 알려 주세요.</div>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <h2>✏️ 공지 추가하기 (교사용)</h2>
+      <textarea class="caption-input" id="notice-input"
+        placeholder="새 공지 내용을 입력하세요"></textarea>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button class="btn" onclick="addNotice(false)">안내로 올리기</button>
+        <button class="btn ghost" onclick="addNotice(true)">중요 공지로 올리기</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 자막 보드 -->
+  <div class="panel" id="panel-caption">
+    <div class="card">
+      <h2>💬 자막 보드</h2>
+      <p class="help-text">집회나 안내 시간에, 교사가 하는 말을 큰 글씨 자막으로 띄워요.
+        소리를 듣기 어려운 친구도 내용을 함께 볼 수 있습니다.</p>
+      <div class="caption-display empty" id="caption-display">
+        여기에 자막이 큰 글씨로 표시됩니다
+      </div>
+      <textarea class="caption-input" id="caption-input"
+        placeholder="자막으로 띄울 말을 입력하세요"></textarea>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button class="btn" onclick="showCaption()">자막 띄우기</button>
+        <button class="btn ghost" onclick="readCaption()">🔊 소리로도 듣기</button>
+        <button class="btn ghost" onclick="clearCaption()">자막 지우기</button>
+      </div>
+    </div>
+  </div>
+
+  <footer>모두를 위한 수련회 안내 — 하나님 나라, 하나님의 방식으로</footer>
+</div>
+
+<script>
+// ============================================
+// 접근성 — 글씨 크기
+// ============================================
+let fontScale = 1;
+const STORE = 'retreat_a11y';
+
+function applySettings() {
+  document.documentElement.style.setProperty('--fs', fontScale);
+  try {
+    localStorage.setItem(STORE, JSON.stringify({
+      fontScale, contrast: document.body.classList.contains('high-contrast'),
+      autoRead
+    }));
+  } catch (e) {}
+}
+function changeFontSize(dir) {
+  fontScale = Math.min(1.8, Math.max(0.9, fontScale + dir * 0.15));
+  applySettings();
+}
+
+// ============================================
+// 고대비 모드
+// ============================================
+function toggleContrast() {
+  document.body.classList.toggle('high-contrast');
+  document.getElementById('contrast-btn').classList.toggle('on',
+    document.body.classList.contains('high-contrast'));
+  applySettings();
+}
+
+// ============================================
+// 음성 — 읽어주기
+// ============================================
+let autoRead = false;
+const synth = window.speechSynthesis;
+let bestKoVoice = null;
+
+// 기기에 깔린 음성 중 가장 나은 한국어 음성 고르기
+function pickKoreanVoice() {
+  if (!synth) return;
+  const voices = synth.getVoices();
+  if (!voices || voices.length === 0) return;
+  // 한국어 음성만 추리기
+  const koVoices = voices.filter(v =>
+    (v.lang && v.lang.toLowerCase().indexOf('ko') === 0) ||
+    (v.name && v.name.indexOf('한국') !== -1) ||
+    (v.name && /korean/i.test(v.name)));
+  if (koVoices.length === 0) return;
+  // 품질 좋은 음성 우선순위 — 보통 이름에 이런 단어가 들어간 음성이 더 자연스러움
+  const prefer = ['google', 'siri', 'yuna', 'premium', 'enhanced', 'natural', 'neural'];
+  let best = null, bestScore = -1;
+  koVoices.forEach(v => {
+    let score = 0;
+    const lower = (v.name || '').toLowerCase();
+    prefer.forEach((p, i) => { if (lower.indexOf(p) !== -1) score += (prefer.length - i); });
+    if (v.localService === false) score += 1; // 온라인 음성이 보통 더 자연스러움
+    if (score > bestScore) { bestScore = score; best = v; }
+  });
+  bestKoVoice = best || koVoices[0];
+}
+// 음성 목록은 비동기로 로드되므로 이벤트로도 잡아둠
+if (synth) {
+  pickKoreanVoice();
+  synth.onvoiceschanged = pickKoreanVoice;
+}
+
+function speak(text) {
+  if (!synth) { alert('이 브라우저는 읽어주기를 지원하지 않아요.'); return; }
+  synth.cancel();
+  if (!bestKoVoice) pickKoreanVoice();
+  // 너무 긴 문장은 문장 단위로 끊어 읽어야 끊김·발음이 자연스러움
+  const sentences = text.replace(/\s+/g, ' ').trim()
+    .split(/(?<=[.!?。\n])\s*|(?<=다\.)\s*/).filter(s => s.trim());
+  const chunks = sentences.length > 0 ? sentences : [text];
+  chunks.forEach(chunk => {
+    const u = new SpeechSynthesisUtterance(chunk.trim());
+    u.lang = 'ko-KR';
+    if (bestKoVoice) u.voice = bestKoVoice;
+    u.rate = 0.92;   // 약간 느리게 — 또렷하게 들림
+    u.pitch = 1.0;
+    u.volume = 1.0;
+    synth.speak(u);
+  });
+}
+function stopReading() {
+  if (synth) synth.cancel();
+  document.querySelectorAll('.read-btn.reading').forEach(b => {
+    b.classList.remove('reading');
+    b.textContent = '🔊 읽어주기';
+  });
+}
+function readCard(btn) {
+  const card = btn.closest('.card');
+  const readable = card.querySelector('.readable');
+  const text = (readable || card).innerText.replace(/🔊 읽어주기/g, '').trim();
+  stopReading();
+  btn.classList.add('reading');
+  btn.textContent = '⏸ 읽는 중';
+  speak(text);
+}
+function toggleAutoRead() {
+  autoRead = !autoRead;
+  document.getElementById('autoread-btn').classList.toggle('on', autoRead);
+  applySettings();
+  if (autoRead) {
+    const active = document.querySelector('.panel.active');
+    if (active) speak(active.innerText.replace(/🔊 읽어주기/g, ' '));
+  } else {
+    stopReading();
+  }
+}
+
+// ============================================
+// 패널 전환
+// ============================================
+function selectPanel(name, btn) {
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('panel-' + name).classList.add('active');
+  stopReading();
+  if (autoRead) {
+    const panel = document.getElementById('panel-' + name);
+    speak(panel.innerText.replace(/🔊 읽어주기/g, ' '));
+  }
+}
+
+// ============================================
+// 공지
+// ============================================
+const NOTICE_STORE = 'retreat_a11y_notices';
+function loadNotices() {
+  try { return JSON.parse(localStorage.getItem(NOTICE_STORE)) || []; }
+  catch (e) { return []; }
+}
+function saveNotices(arr) {
+  try { localStorage.setItem(NOTICE_STORE, JSON.stringify(arr)); } catch (e) {}
+}
+function esc(s) {
+  return String(s == null ? '' : s).replace(/[&<>"']/g, c =>
+    ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+function renderNotices() {
+  const extra = loadNotices();
+  const list = document.getElementById('notice-list');
+  // 기본 2개는 HTML에 있고, 추가분만 덧붙임
+  const base = list.querySelectorAll('.notice.base');
+  // 기존 추가분 제거 후 다시
+  list.querySelectorAll('.notice.added').forEach(n => n.remove());
+  extra.forEach(n => {
+    const div = document.createElement('div');
+    div.className = 'notice added' + (n.urgent ? ' urgent' : '');
+    div.innerHTML = `<span class="notice-tag">${n.urgent ? '중요' : '안내'}</span>
+      <div class="notice-body">${esc(n.text)}</div>`;
+    list.appendChild(div);
+  });
+}
+function addNotice(urgent) {
+  const input = document.getElementById('notice-input');
+  const text = input.value.trim();
+  if (!text) { alert('공지 내용을 입력해 주세요.'); return; }
+  const arr = loadNotices();
+  arr.push({ text, urgent });
+  saveNotices(arr);
+  input.value = '';
+  renderNotices();
+}
+
+// ============================================
+// 자막 보드
+// ============================================
+function showCaption() {
+  const text = document.getElementById('caption-input').value.trim();
+  const display = document.getElementById('caption-display');
+  if (!text) {
+    display.textContent = '여기에 자막이 큰 글씨로 표시됩니다';
+    display.classList.add('empty');
+    return;
+  }
+  display.textContent = text;
+  display.classList.remove('empty');
+}
+function readCaption() {
+  const text = document.getElementById('caption-input').value.trim();
+  if (text) speak(text);
+}
+function clearCaption() {
+  document.getElementById('caption-input').value = '';
+  const display = document.getElementById('caption-display');
+  display.textContent = '여기에 자막이 큰 글씨로 표시됩니다';
+  display.classList.add('empty');
+}
+
+// ============================================
+// 초기화 — 저장된 설정 복원
+// ============================================
+(function init() {
+  try {
+    const s = JSON.parse(localStorage.getItem(STORE));
+    if (s) {
+      fontScale = s.fontScale || 1;
+      if (s.contrast) {
+        document.body.classList.add('high-contrast');
+        document.getElementById('contrast-btn').classList.add('on');
+      }
+    }
+  } catch (e) {}
+  document.documentElement.style.setProperty('--fs', fontScale);
+  renderNotices();
+})();
+</script>
+</body>
+</html>
